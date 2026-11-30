@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { renderPage } from '../src/render/site.mjs';
 
 const project = new URL('../', import.meta.url);
@@ -43,6 +43,7 @@ const output = pages.map(page => ({
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
+await cp(new URL('media/', project), new URL('media/', dist), { recursive: true });
 await writeFile(new URL('site.css', dist), `:root { ${colors.join(' ')} }\n${css}`);
 for (const { path, html } of output) {
   const destination = new URL(path, dist);

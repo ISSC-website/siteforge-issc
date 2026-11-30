@@ -7,12 +7,12 @@ import { escapeHtml, pageUrl } from './html.mjs';
 export const registry = Object.freeze({ hero, text, divider, ...structured });
 
 export function renderPage(page, navigation, footer, preview, editing = false) {
-  const blocks = page.blocks.map(({ type, props }) => {
+  const blocks = page.blocks.map(({ type, props }, index) => {
     const block = Object.hasOwn(registry, type) ? registry[type] : undefined;
     if (!block || Object.entries(block.schema).some(([key, kind]) => typeof props?.[key] !== kind)) {
       throw new Error(`Blocco non valido nella pagina ${page.id}: ${type}`);
     }
-    return block.render(props, editing);
+    return block.render(props, editing, index);
   });
   const links = navigation.map(item =>
     `<a href="${pageUrl(item)}"${item.id === page.id ? ' aria-current="page"' : ''}>${escapeHtml(item.title)}</a>`

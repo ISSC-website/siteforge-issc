@@ -99,9 +99,12 @@ function fields() {
     for (const field of registry[block.type].editor) {
       const label = document.createElement('label');
       label.textContent = field.label;
-      const input = document.createElement(field.control || 'input');
+      const input = document.createElement(field.options ? 'select' : field.control || 'input');
       input.name = field.name;
-      input.value = block.props[field.name];
+      if (field.options) {
+        for (const [value, name] of field.options) input.add(new Option(name, value));
+      }
+      input.value = block.props[field.name] ?? field.options?.[0][0] ?? '';
       input.maxLength = field.initial !== undefined ? 8000 : field.control ? 600 : 160;
       input.disabled = busy;
       input.addEventListener('input', () => editValue(block, field.name, input.value, true));

@@ -7,6 +7,22 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .hero { background: var(--surface); padding: 5rem max(1.25rem, calc((100% - 68rem) / 2)); }
 h1 { margin: 0; font: 700 3rem/1.1 Georgia, serif; }
+.hero { position: relative; }
+.hero-copy { position: relative; overflow-wrap: anywhere; }
+.hero[data-font="sans"] h1 { font-family: system-ui, sans-serif; }
+.hero[data-size="large"] h1 { font-size: 4.8rem; }
+.hero[data-size="compact"] h1 { font-size: 2rem; }
+.hero-photo { isolation: isolate; display: grid; align-items: end; min-height: min(67vh, 39rem); padding-bottom: 5rem; color: white; background: #19332a; }
+.hero-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #10271de8, #10271d23), linear-gradient(0deg, #10271dc4, transparent 70%); }
+.hero-photo .hero-copy { max-width: 46rem; border-left: .25rem solid var(--cover-accent, #bde8cf); padding-left: 1.25rem; }
+.hero-photo .hero-copy p { margin: .85rem 0 0; font-size: 1.15rem; }
+.photo-choice { position: absolute; bottom: 1rem; left: calc(max(1.25rem, (100% - 68rem) / 2) + var(--position) * 48px); z-index: 2; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #fff9; background: #19332a; border-radius: 6px; }
+.photo-choice input { position: absolute; opacity: 0; }
+.photo-choice:focus-within { outline: 2px solid white; outline-offset: 3px; }
+.photo-choice:has(:checked) { background: white; color: #19332a; }
+.cover-photo { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.photo-choice:has(:checked) + .cover-photo { display: block; }
+@media (max-width: 640px) { .hero[data-size="large"] h1 { font-size: 3.2rem; } }
 .text-block { padding: 1rem max(1.25rem, calc((100% - 68rem) / 2)); overflow-wrap: anywhere; }
 .divider { border: 0; border-top: 1px solid var(--accent); margin: 1rem auto; width: min(90%, 68rem); }
 .text-block img { display: block; max-width: 100%; height: auto; }

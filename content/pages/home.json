@@ -1,1 +1,35 @@
-{"id":"home","slug":"","title":"ISSC Italia 2027","blocks":[{"id":"intro","type":"hero","props":{"heading":"ISSC Italia 2027","text":"International Student Science Conference · Venice, Italy"}}]}
+{
+  "id": "home",
+  "slug": "",
+  "title": "ISSC Italia 2027",
+  "description": "The 20th International Student Science Conference in Venice, Italy.",
+  "blocks": [
+    {
+      "id": "intro",
+      "type": "hero",
+      "props": {
+        "heading": "ISSC Italia 2027",
+        "text": "20th International Student Science Conference / Venice, Italy",
+        "photos": "/media/rialto.jpg | Rialto Bridge over the Grand Canal\n/media/san-marco.jpg | St Mark's Square and Basilica",
+        "accent": "#bde8cf",
+        "font": "serif",
+        "size": "large"
+      }
+    },
+    {
+      "id": "explore",
+      "type": "cards",
+      "props": {
+        "columns": "3",
+        "items": "Venice 2027 | Discover the next edition of the conference in Venice. | /venice-2027/\nPast editions | Explore previous conferences and student research. | /past-editions/\nOur school | Meet the Convitto Nazionale Marco Foscarini. | /about/"
+      }
+    },
+    {
+      "id": "credits",
+      "type": "documents",
+      "props": {
+        "items": "Rialto photo by Paste (CC BY-SA 3.0) | https://commons.wikimedia.org/wiki/File:Venice,_Grand_Canal,_Rialto_Bridge.jpg\nSt Mark's Square photo by Skyguy414 (CC BY-SA 3.0) | https://commons.wikimedia.org/wiki/File:Piazza_San_Marco_in_Venice,_with_St_Mark%27s_Campanile_and_Basilica_in_the_background.jpg\nCreative Commons Attribution-ShareAlike 3.0 license | https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ]
+}
