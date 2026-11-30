@@ -35,3 +35,38 @@ dialog form { margin: 1rem 0 0; padding: 0; }
 iframe { display: block; width: 100%; max-width: 100%; min-height: 55vh; margin: auto; border: 1px solid #a6b1a6; background: white; }
 #status { padding: 0 1.25rem; }
 @media (max-width: 850px) { #workspace { grid-template-columns: 1fr; } }
+
+:root { color-scheme: light; --line: #dce1dc; --accent: #244e41; }
+body { background: #e9eeeb; color: #242d29; }
+header { min-height: 64px; padding: .65rem 1.15rem; }
+header strong { display: flex; gap: .6rem; align-items: center; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 7px; background: var(--accent); color: white; font-size: .75rem; }
+#session { color: #52635b; font-size: .9rem; }
+#workspace { grid-template-columns: minmax(12rem, 17%) minmax(0, 1fr) minmax(17rem, 25%); min-height: calc(100dvh - 105px); }
+aside, .properties { padding: 1.15rem; }
+aside { border-right: 1px solid var(--line); }
+.properties { border-left: 1px solid var(--line); }
+aside h2, .panel-label { font-size: .77rem; text-transform: uppercase; font-weight: 750; color: #52635b; }
+nav button { border-color: transparent; background: transparent; }
+nav button:hover { background: #edf2ef; }
+nav button[aria-current=true] { background: #dcebe3; color: #214536; font-weight: 700; }
+.canvas { background: #ebefed; padding: 0 1rem 1rem; }
+.toolbar { min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .55rem 0; }
+.toolbar strong { margin-right: auto; }
+.toolbar label, .toolbar .actions { margin: 0; }
+.toolbar label { font-size: .85rem; }
+.toolbar .actions button { min-width: 42px; font-size: 1.15rem; }
+.primary { background: var(--accent); }
+iframe { border-color: var(--line); border-radius: 8px; min-height: 64vh; box-shadow: 0 8px 26px #24372d12; }
+.properties h1 { margin: .25rem 0 1rem; }
+.properties label { font-size: .85rem; font-weight: 600; }
+.properties input,.properties textarea { border-color: #b8c5bd; font-weight: 400; }
+.properties textarea { min-height: 4.5rem; }
+fieldset { margin-bottom: .45rem; }
+.insert { color: var(--accent); background: #f3f7f4; font-weight: 750; }
+#status { margin: .55rem 0; color: #43564c; font-size: .85rem; }
+@media (max-width: 900px) {
+  #workspace { grid-template-columns: minmax(0, 1fr); }
+  aside, .properties { border: 0; }
+  #pages { display: flex; flex-wrap: wrap; }
+}

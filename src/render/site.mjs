@@ -1,9 +1,10 @@
 import * as hero from '../blocks/hero.mjs';
 import * as text from '../blocks/text.mjs';
 import * as divider from '../blocks/divider.mjs';
+import * as structured from '../blocks/structured.mjs';
 import { escapeHtml, pageUrl } from './html.mjs';
 
-export const registry = Object.freeze({ hero, text, divider });
+export const registry = Object.freeze({ hero, text, divider, ...structured });
 
 export function renderPage(page, navigation, footer, preview, editing = false) {
   const blocks = page.blocks.map(({ type, props }) => {
@@ -23,6 +24,7 @@ export function renderPage(page, navigation, footer, preview, editing = false) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${preview ? '<meta name="robots" content="noindex">' : ''}
 <title>${escapeHtml(page.title)}</title>
+${page.description ? `<meta name="description" content="${escapeHtml(page.description)}">` : ''}
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>

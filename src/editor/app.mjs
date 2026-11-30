@@ -9,7 +9,9 @@ const demoKey = 'siteforge.demo';
 let client, actor, files = [], selected, draft, timer, busy = false;
 let undo = [], redo = [];
 let insertion = 0, dragged = -1;
-const labels = { hero: 'Copertina', text: 'Testo', divider: 'Divisore' };
+const labels = { hero: 'Copertina', text: 'Testo', divider: 'Divisore',
+  ...Object.fromEntries(Object.entries(registry).filter(([, block]) => block.label)
+    .map(([type, block]) => [type, block.label])) };
 const announce = message => { $('status').textContent = message; };
 const dirty = () => !!selected && JSON.stringify(selected.data) !== JSON.stringify(draft);
 const css = await fetch('./render/site.css').then(response => response.text()).catch(() => '');
@@ -77,6 +79,9 @@ function schedule() {
 
 function fields() {
   $('page-title').textContent = draft.title;
+  $('menu-title').value = draft.title;
+  $('seo-description').value = draft.description ?? '';
+  $('menu-title').disabled = $('seo-description').disabled = busy;
   const inputs = draft.blocks.map((block, index) => {
     const panel = document.createElement('fieldset');
     panel.disabled = busy;
@@ -91,7 +96,7 @@ function fields() {
       const input = document.createElement(field.control || 'input');
       input.name = field.name;
       input.value = block.props[field.name];
-      input.maxLength = field.control ? 600 : 160;
+      input.maxLength = field.initial !== undefined ? 8000 : field.control ? 600 : 160;
       input.disabled = busy;
       input.addEventListener('input', () => editValue(block, field.name, input.value, true));
       label.append(input);
@@ -170,17 +175,31 @@ function changeBlocks(update) {
   schedule();
 }
 
+for (const [id, key] of [['menu-title', 'title'], ['seo-description', 'description']]) {
+  $(id).addEventListener('input', event => {
+    undo.push(structuredClone(draft));
+    redo = [];
+    draft[key] = event.target.value;
+    $('page-title').textContent = draft.title;
+    preview();
+    announce('Modifiche da salvare.');
+    schedule();
+  });
+}
+
 function catalog() {
   const query = $('block-search').value.trim().toLocaleLowerCase('it');
-  const choices = [['text', 'Un paragrafo di esempio'], ['divider', 'Linea di separazione']]
+  const choices = Object.keys(registry).filter(type => type !== 'hero')
+    .map(type => [type, ({ text: 'Paragrafo', divider: 'Linea di separazione', table: 'Programma e orari' })[type] ?? ''])
     .filter(([type, example]) => `${labels[type]} ${example}`.toLocaleLowerCase('it').includes(query))
     .map(([type, example]) => {
       const button = document.createElement('button');
-      button.textContent = `${labels[type]} · ${example}`;
+      button.textContent = example ? `${labels[type]} · ${example}` : labels[type];
       button.addEventListener('click', () => {
         $('catalog').close();
         changeBlocks(() => draft.blocks.splice(insertion, 0, {
-          id: crypto.randomUUID(), type, props: type === 'text' ? { text: '' } : {}
+          id: crypto.randomUUID(), type,
+          props: Object.fromEntries(registry[type].editor.map(field => [field.name, field.initial ?? '']))
         }));
         $(`block-${insertion}`).focus();
       });
@@ -216,6 +235,10 @@ async function save() {
   if (busy) return false;
   if (!dirty()) return true;
   clearTimeout(timer);
+  if (!draft.title.trim()) {
+    announce('Inserisci il titolo della pagina prima di salvare.');
+    return false;
+  }
   if (draft.blocks.some(block => block.type === 'hero' && !block.props.heading.trim())) {
     announce('Inserisci il titolo della copertina prima di salvare.');
     return false;
@@ -227,6 +250,7 @@ async function save() {
     if (client) selected.sha = await client.save(selected, draft, actor);
     else localStorage.setItem(demoKey, JSON.stringify(files.map(file => file === selected ? draft : file.data)));
     selected.data = structuredClone(draft);
+    list();
     announce(client ? 'Bozza salvata su GitHub.' : 'Bozza salvata su questo dispositivo.');
     return true;
   } catch (error) {
