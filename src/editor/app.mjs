@@ -9,6 +9,8 @@ const demoKey = 'siteforge.demo';
 let client, actor, files = [], selected, draft, timer, busy = false;
 let undo = [], redo = [];
 let insertion = 0, dragged = -1;
+let activeBlock = 0;
+let inspector = 'block';
 const labels = { hero: 'Copertina', text: 'Testo', divider: 'Divisore',
   ...Object.fromEntries(Object.entries(registry).filter(([, block]) => block.label)
     .map(([type, block]) => [type, block.label])) };
@@ -26,6 +28,7 @@ function preview() {
 }
 
 function controls() {
+  $('add-block').disabled = busy;
   $('save').disabled = busy || !dirty();
   $('undo').disabled = busy || !undo.length;
   $('redo').disabled = busy || !redo.length;
@@ -37,6 +40,8 @@ frame.addEventListener('load', () => {
   [...children].forEach((node, index) => {
     const block = draft.blocks[index];
     if (!block) return;
+    node.addEventListener('focusin', () => selectBlock(index));
+    node.addEventListener('click', () => selectBlock(index));
     const editable = [node, ...node.querySelectorAll('[data-field]')].filter(item => item.dataset.field);
     for (const element of editable) {
       const key = element.dataset.field;
@@ -78,6 +83,7 @@ function schedule() {
 }
 
 function fields() {
+  activeBlock = Math.min(activeBlock, Math.max(0, draft.blocks.length - 1));
   $('page-title').textContent = draft.title;
   $('menu-title').value = draft.title;
   $('seo-description').value = draft.description ?? '';
@@ -130,13 +136,7 @@ function fields() {
     button.textContent = '+';
     button.setAttribute('aria-label', `Inserisci blocco in posizione ${index + 1}`);
     button.disabled = busy;
-    button.addEventListener('click', () => {
-      insertion = index;
-      $('block-search').value = '';
-      catalog();
-      $('catalog').showModal();
-      $('block-search').focus();
-    });
+    button.addEventListener('click', () => openCatalog(index));
     return button;
   };
   $('fields').replaceChildren(...(inputs.length ? inputs.flatMap((panel, index) => [panel, add(index + 1)]) : [add(0)]));
@@ -144,7 +144,10 @@ function fields() {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.textContent = labels[block.type];
-    button.addEventListener('click', () => inputs[index].focus());
+    button.addEventListener('click', () => {
+      selectBlock(index);
+      inputs[index].focus();
+    });
     item.append(button);
     item.draggable = !busy && block.type !== 'hero';
     item.addEventListener('dragstart', event => {
@@ -164,8 +167,46 @@ function fields() {
     });
     return item;
   }));
+  updateInspector();
   preview();
 }
+
+function openCatalog(index) {
+  insertion = index;
+  $('block-search').value = '';
+  catalog();
+  $('catalog').showModal();
+  $('block-search').focus();
+}
+
+function updateInspector() {
+  const blocks = inspector === 'block';
+  $('show-block').setAttribute('aria-pressed', String(blocks));
+  $('show-page').setAttribute('aria-pressed', String(!blocks));
+  $('page-settings').hidden = blocks;
+  $('fields').hidden = !blocks;
+  [...$('fields').children].forEach((element, index) => {
+    element.hidden = !!draft.blocks.length && Math.floor(index / 2) !== activeBlock;
+  });
+  [...$('outline').querySelectorAll('button')].forEach((button, index) => {
+    button.setAttribute('aria-current', String(index === activeBlock));
+  });
+}
+
+function selectBlock(index) {
+  activeBlock = index;
+  inspector = 'block';
+  updateInspector();
+}
+
+$('show-block').addEventListener('click', () => selectBlock(activeBlock));
+$('show-page').addEventListener('click', () => {
+  inspector = 'page';
+  updateInspector();
+});
+$('add-block').addEventListener('click', () => openCatalog(
+  Math.min(activeBlock + 1, draft.blocks.length)
+));
 
 function changeBlocks(update) {
   undo.push(structuredClone(draft));
@@ -197,6 +238,8 @@ function catalog() {
       button.textContent = example ? `${labels[type]} · ${example}` : labels[type];
       button.addEventListener('click', () => {
         $('catalog').close();
+        activeBlock = insertion;
+        inspector = 'block';
         changeBlocks(() => draft.blocks.splice(insertion, 0, {
           id: crypto.randomUUID(), type,
           props: Object.fromEntries(registry[type].editor.map(field => [field.name, field.initial ?? '']))
@@ -224,6 +267,8 @@ function list() {
 
 function open(file) {
   selected = file;
+  activeBlock = 0;
+  inspector = 'block';
   draft = structuredClone(file.data);
   undo = [];
   redo = [];

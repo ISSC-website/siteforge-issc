@@ -23,6 +23,7 @@
       <section class="canvas" aria-label="Anteprima">
         <div class="toolbar">
           <strong>Tela</strong>
+          <button id="add-block" type="button">+ Aggiungi blocco</button>
           <label>Anteprima <select id="viewport"><option value="100%">Desktop</option><option value="768px">Tablet</option><option value="390px">Mobile</option></select></label>
           <div class="actions"><button id="undo" type="button" aria-label="Annulla" title="Annulla">↶</button><button id="redo" type="button" aria-label="Ripeti" title="Ripeti">↷</button></div>
           <button id="save" class="primary" type="button">Salva bozza</button>
@@ -32,8 +33,14 @@
       <section class="properties" aria-labelledby="page-title">
         <p class="panel-label">Proprietà pagina</p>
         <h1 id="page-title"></h1>
+        <div class="inspector-switch" role="group" aria-label="Proprietà">
+          <button id="show-block" type="button" aria-pressed="true">Blocco</button>
+          <button id="show-page" type="button" aria-pressed="false">Pagina</button>
+        </div>
+        <div id="page-settings" hidden>
         <label>Titolo nel menu <input id="menu-title" maxlength="160"></label>
         <label>Descrizione per i motori di ricerca <textarea id="seo-description" maxlength="160"></textarea></label>
+        </div>
         <div id="fields"></div>
       </section>
     </section>

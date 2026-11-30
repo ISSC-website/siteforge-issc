@@ -56,6 +56,12 @@ nav button[aria-current=true] { background: #dcebe3; color: #214536; font-weight
 .toolbar label, .toolbar .actions { margin: 0; }
 .toolbar label { font-size: .85rem; }
 .toolbar .actions button { min-width: 42px; font-size: 1.15rem; }
+#add-block { color: #214536; background: #dcebe3; border-color: #b4cabb; font-weight: 700; }
+.inspector-switch { display: grid; grid-template-columns: repeat(2, 1fr); gap: .2rem; background: #ebefed; border-radius: 7px; padding: .2rem; margin-bottom: 1rem; }
+.inspector-switch button { background: transparent; border-color: transparent; min-height: 36px; }
+.inspector-switch button[aria-pressed=true] { background: white; border-color: #c9d4cd; font-weight: 700; }
+#outline button { width: 100%; text-align: left; border-color: transparent; }
+#outline button[aria-current=true] { color: #214536; background: #dcebe3; }
 .primary { background: var(--accent); }
 iframe { border-color: var(--line); border-radius: 8px; min-height: 64vh; box-shadow: 0 8px 26px #24372d12; }
 .properties h1 { margin: .25rem 0 1rem; }
