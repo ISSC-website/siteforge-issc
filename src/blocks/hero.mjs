@@ -6,6 +6,6 @@ export const editor = [
   { name: 'text', label: 'Sottotitolo', control: 'textarea' }
 ];
 
-export function render({ heading, text }) {
-  return `<section class="hero"><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(text)}</p></section>`;
+export function render({ heading, text }, editing) {
+  return `<section class="hero"><h1${editing ? ' data-field="heading"' : ''}>${escapeHtml(heading)}</h1><p${editing ? ' data-field="text"' : ''}>${escapeHtml(text)}</p></section>`;
 }

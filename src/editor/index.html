@@ -19,22 +19,27 @@
       <div class="actions"><button class="primary">Accedi</button><button id="demo" type="button">Prova la demo</button></div>
     </form>
     <section id="workspace" hidden aria-label="Editor">
-      <aside><h2>Pagine</h2><nav id="pages" aria-label="Pagine del sito"></nav></aside>
+      <aside><h2>Pagine</h2><nav id="pages" aria-label="Pagine del sito"></nav><h2>Struttura pagina</h2><ol id="outline"></ol></aside>
       <section class="canvas" aria-label="Anteprima">
         <div class="toolbar">
           <label>Anteprima <select id="viewport"><option value="100%">Desktop</option><option value="768px">Tablet</option><option value="390px">Mobile</option></select></label>
         </div>
-        <iframe title="Anteprima della pagina" sandbox></iframe>
+        <iframe title="Tela della pagina" sandbox="allow-same-origin"></iframe>
       </section>
       <section class="properties" aria-labelledby="page-title">
         <h1 id="page-title"></h1>
         <div id="fields"></div>
-        <div class="actions"><button id="add-text" type="button">Aggiungi testo</button><button id="add-divider" type="button">Aggiungi divisore</button></div>
         <div class="actions"><button id="undo" type="button">Annulla</button><button id="redo" type="button">Ripeti</button></div>
         <button id="save" class="primary" type="button">Salva bozza</button>
       </section>
     </section>
     <p id="status" role="status" aria-live="polite"></p>
   </main>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Aggiungi un blocco</h2>
+    <label>Cerca <input id="block-search" type="search"></label>
+    <div id="block-results"></div>
+    <form method="dialog"><button>Chiudi</button></form>
+  </dialog>
 </body>
 </html>

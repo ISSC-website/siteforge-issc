@@ -8,16 +8,66 @@ const sessionKey = 'siteforge.session';
 const demoKey = 'siteforge.demo';
 let client, actor, files = [], selected, draft, timer, busy = false;
 let undo = [], redo = [];
+let insertion = 0, dragged = -1;
+const labels = { hero: 'Copertina', text: 'Testo', divider: 'Divisore' };
 const announce = message => { $('status').textContent = message; };
 const dirty = () => !!selected && JSON.stringify(selected.data) !== JSON.stringify(draft);
 const css = await fetch('./render/site.css').then(response => response.text()).catch(() => '');
 
 function preview() {
-  frame.srcdoc = renderPage(draft, [], 'International Student Science Conference', false)
-    .replace('<link rel="stylesheet" href="/site.css">', `<style>:root{--text:#202821;--background:#fff;--surface:#eef3ee;--accent:#395744}${css}</style>`);
+  frame.srcdoc = renderPage(draft, [], 'International Student Science Conference', false, true)
+    .replace('<link rel="stylesheet" href="/site.css">', `<style>:root{--text:#202821;--background:#fff;--surface:#eef3ee;--accent:#395744}${css}
+      [contenteditable]{cursor:text;min-height:1.6em}
+      [contenteditable]:hover,[contenteditable]:focus{outline:2px solid #395744;outline-offset:3px}
+      </style>`);
+  controls();
+}
+
+function controls() {
   $('save').disabled = busy || !dirty();
   $('undo').disabled = busy || !undo.length;
   $('redo').disabled = busy || !redo.length;
+}
+
+frame.addEventListener('load', () => {
+  if (!draft || busy) return;
+  const children = frame.contentDocument?.querySelector('main')?.children ?? [];
+  [...children].forEach((node, index) => {
+    const block = draft.blocks[index];
+    if (!block) return;
+    const editable = [node, ...node.querySelectorAll('[data-field]')].filter(item => item.dataset.field);
+    for (const element of editable) {
+      const key = element.dataset.field;
+      element.contentEditable = 'plaintext-only';
+      element.setAttribute('role', 'textbox');
+      element.setAttribute('aria-label', key === 'heading' ? 'Titolo copertina' : 'Testo');
+      if (block.type === 'text') element.setAttribute('aria-multiline', 'true');
+      element.addEventListener('keydown', event => {
+        if (block.type === 'hero' && event.key === 'Enter') event.preventDefault();
+      });
+      element.addEventListener('input', () => {
+        const value = (block.type === 'hero' ? element.innerText.replace(/\n/g, ' ') : element.innerText)
+          .slice(0, key === 'heading' ? 160 : 600);
+        const field = $('fields').querySelectorAll('fieldset')[index]?.querySelector(`[name="${key}"]`);
+        if (field) field.value = value;
+        editValue(block, key, value, false);
+      });
+      element.addEventListener('blur', () => {
+        if (element.innerText !== block.props[key]) element.textContent = block.props[key];
+      });
+    }
+  });
+});
+
+function editValue(block, key, value, refresh) {
+  if (block.props[key] === value) return;
+  undo.push(structuredClone(draft));
+  redo = [];
+  block.props[key] = value;
+  if (refresh) preview();
+  else controls();
+  announce('Modifiche da salvare.');
+  schedule();
 }
 
 function schedule() {
@@ -31,23 +81,19 @@ function fields() {
     const panel = document.createElement('fieldset');
     panel.disabled = busy;
     const legend = document.createElement('legend');
-    legend.textContent = ({ hero: 'Copertina', text: 'Testo', divider: 'Divisore' })[block.type];
+    legend.textContent = labels[block.type];
+    panel.id = `block-${index}`;
+    panel.tabIndex = -1;
     panel.append(legend);
     for (const field of registry[block.type].editor) {
       const label = document.createElement('label');
       label.textContent = field.label;
       const input = document.createElement(field.control || 'input');
+      input.name = field.name;
       input.value = block.props[field.name];
       input.maxLength = field.control ? 600 : 160;
       input.disabled = busy;
-      input.addEventListener('input', () => {
-        undo.push(structuredClone(draft));
-        redo = [];
-        block.props[field.name] = input.value;
-        preview();
-        announce('Modifiche da salvare.');
-        schedule();
-      });
+      input.addEventListener('input', () => editValue(block, field.name, input.value, true));
       label.append(input);
       panel.append(label);
     }
@@ -64,11 +110,55 @@ function fields() {
         }));
         panel.append(button);
       }
+      const duplicate = document.createElement('button');
+      duplicate.textContent = 'Duplica';
+      duplicate.addEventListener('click', () => changeBlocks(() => {
+        draft.blocks.splice(index + 1, 0, { ...structuredClone(block), id: crypto.randomUUID() });
+      }));
+      panel.append(duplicate);
     }
     return panel;
   });
-  $('add-text').disabled = $('add-divider').disabled = busy;
-  $('fields').replaceChildren(...inputs);
+  const add = index => {
+    const button = document.createElement('button');
+    button.className = 'insert';
+    button.textContent = '+';
+    button.setAttribute('aria-label', `Inserisci blocco in posizione ${index + 1}`);
+    button.disabled = busy;
+    button.addEventListener('click', () => {
+      insertion = index;
+      $('block-search').value = '';
+      catalog();
+      $('catalog').showModal();
+      $('block-search').focus();
+    });
+    return button;
+  };
+  $('fields').replaceChildren(...(inputs.length ? inputs.flatMap((panel, index) => [panel, add(index + 1)]) : [add(0)]));
+  $('outline').replaceChildren(...draft.blocks.map((block, index) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.textContent = labels[block.type];
+    button.addEventListener('click', () => inputs[index].focus());
+    item.append(button);
+    item.draggable = !busy && block.type !== 'hero';
+    item.addEventListener('dragstart', event => {
+      dragged = index;
+      event.dataTransfer.setData('text/plain', block.id);
+    });
+    item.addEventListener('dragend', () => { dragged = -1; });
+    item.addEventListener('dragover', event => {
+      if (dragged >= 0 && block.type !== 'hero') event.preventDefault();
+    });
+    item.addEventListener('drop', event => {
+      event.preventDefault();
+      if (dragged < 0 || dragged === index || block.type === 'hero') return;
+      const from = dragged;
+      dragged = -1;
+      changeBlocks(() => draft.blocks.splice(index, 0, draft.blocks.splice(from, 1)[0]));
+    });
+    return item;
+  }));
   preview();
 }
 
@@ -80,11 +170,25 @@ function changeBlocks(update) {
   schedule();
 }
 
-for (const type of ['text', 'divider']) {
-  $(`add-${type}`).addEventListener('click', () => changeBlocks(() => {
-    draft.blocks.push({ id: crypto.randomUUID(), type, props: type === 'text' ? { text: '' } : {} });
-  }));
+function catalog() {
+  const query = $('block-search').value.trim().toLocaleLowerCase('it');
+  const choices = [['text', 'Un paragrafo di esempio'], ['divider', 'Linea di separazione']]
+    .filter(([type, example]) => `${labels[type]} ${example}`.toLocaleLowerCase('it').includes(query))
+    .map(([type, example]) => {
+      const button = document.createElement('button');
+      button.textContent = `${labels[type]} · ${example}`;
+      button.addEventListener('click', () => {
+        $('catalog').close();
+        changeBlocks(() => draft.blocks.splice(insertion, 0, {
+          id: crypto.randomUUID(), type, props: type === 'text' ? { text: '' } : {}
+        }));
+        $(`block-${insertion}`).focus();
+      });
+      return button;
+    });
+  $('block-results').replaceChildren(...(choices.length ? choices : ['Nessun blocco trovato.']));
 }
+$('block-search').addEventListener('input', catalog);
 
 function list() {
   $('pages').replaceChildren(...files.map(file => {

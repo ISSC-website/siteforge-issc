@@ -21,6 +21,15 @@ aside, .properties { padding: 1rem; background: white; }
 nav { display: grid; gap: .4rem; }
 nav button { text-align: left; overflow-wrap: anywhere; }
 fieldset { min-width: 0; margin: 0 0 1rem; border: 1px solid #d4ddd4; border-radius: 5px; }
+fieldset button { margin: .2rem; }
+#outline { padding-left: 1.4rem; }
+#outline li { margin-bottom: .35rem; }
+#outline li[draggable=true] { cursor: grab; }
+.insert { display: block; width: 100%; margin: 0 0 .75rem; border-style: dashed; }
+dialog { width: min(27rem, 92%); border: 1px solid #778877; border-radius: 8px; color: inherit; }
+dialog::backdrop { background: #20282180; }
+dialog form { margin: 1rem 0 0; padding: 0; }
+#block-results { display: grid; gap: .5rem; }
 .canvas { min-width: 0; padding: .8rem; }
 .toolbar label { display: flex; gap: .5rem; align-items: center; }
 iframe { display: block; width: 100%; max-width: 100%; min-height: 55vh; margin: auto; border: 1px solid #a6b1a6; background: white; }
