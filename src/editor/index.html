@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SiteForge ISSC</title>
+  <link rel="stylesheet" href="./editor.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><strong>SiteForge ISSC</strong><span id="session"></span><button id="logout" type="button" hidden>Esci</button></header>
+  <main>
+    <form id="login">
+      <h1>Accedi alla redazione</h1>
+      <label>Repository GitHub <input name="repo" required placeholder="organizzazione/siteforge-issc"></label>
+      <label>Token GitHub <input name="token" type="password" required autocomplete="off"></label>
+      <label class="check"><input name="remember" type="checkbox"> Ricorda l'accesso su questo dispositivo</label>
+      <div class="actions"><button class="primary">Accedi</button><button id="demo" type="button">Prova la demo</button></div>
+    </form>
+    <section id="workspace" hidden aria-label="Editor">
+      <aside><h2>Pagine</h2><nav id="pages" aria-label="Pagine del sito"></nav></aside>
+      <section class="canvas" aria-label="Anteprima">
+        <div class="toolbar">
+          <label>Anteprima <select id="viewport"><option value="100%">Desktop</option><option value="768px">Tablet</option><option value="390px">Mobile</option></select></label>
+        </div>
+        <iframe title="Anteprima della pagina" sandbox></iframe>
+      </section>
+      <section class="properties" aria-labelledby="page-title">
+        <h1 id="page-title"></h1>
+        <div id="fields"></div>
+        <div class="actions"><button id="add-text" type="button">Aggiungi testo</button><button id="add-divider" type="button">Aggiungi divisore</button></div>
+        <div class="actions"><button id="undo" type="button">Annulla</button><button id="redo" type="button">Ripeti</button></div>
+        <button id="save" class="primary" type="button">Salva bozza</button>
+      </section>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

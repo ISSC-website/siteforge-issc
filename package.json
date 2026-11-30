@@ -1,0 +1,9 @@
+{
+  "name": "siteforge-issc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:editor": "node scripts/build-editor.mjs"
+  }
+}
