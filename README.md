@@ -4,6 +4,12 @@ Editor web per la Redazione dell'International Student Science Conference. I fil
 
 ## Primo generatore locale
 
+### Prima della consegna
+
+- Collaudare e integrare il branch di sviluppo dell'editor in `main` tramite PR approvata dal Responsabile. Verificare il deploy su `issc-redazione.pages.dev`.
+- Disattivare la preview di sviluppo nel progetto Cloudflare dell'editor. Nel progetto pubblico mantenere `main` in produzione e solo `bozza` in anteprima.
+- Verificare accesso Redazione, salvataggio, revisione, pubblicazione, cronologia e ripristino con i due account reali. Ripulire i contenuti di prova prima della pubblicazione.
+
 - `npm run build` genera le pagine in inglese da `content/pages/` e applica menu e tema da `content/`.
 - `npm run build -- --preview` genera la stessa struttura con banner, meta robots e header Cloudflare di anteprima. In Cloudflare la modalita' deriva dal branch.
 - Il primo modulo e' `src/blocks/hero.mjs`. Per aggiungere un blocco, definire schema, campi editor e renderer in un modulo e registrarlo in `src/render/site.mjs`.
