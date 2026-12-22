@@ -28,7 +28,7 @@ const credits=txt('media/placeholder/CREDITS.txt')+Object.values(fonts).map(f=>'
 refs.credits='assets/Credits.txt'
 write(out+refs.credits,credits)
 assets.credits='data:text/plain;base64,'+Buffer.from(credits).toString('base64')
-const site=initial()
+const site=JSON.parse(txt('content/studio.json'))
 validate(site)
 const preview=process.argv.includes('--preview') || (process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH!=='main')
 for(const page of site.pages){
@@ -39,7 +39,7 @@ for(const page of site.pages){
 if(preview)write(out+'_headers','/*\n  X-Robots-Tag: noindex\n')
 if(publish)process.exit(0)
 const app=await build({entryPoints:['studio/editor.mjs'],bundle:true,write:false,minify:true})
-const code='window.pack='+JSON.stringify({icons,assets})+';'+app.outputFiles[0].text
+const code='window.pack='+JSON.stringify({icons,assets,site}).replaceAll('<','\\u003c')+';'+app.outputFiles[0].text
 if(editor){
  mkdirSync('dist-editor',{recursive:true})
  write('dist-editor/_headers','/*\n  X-Robots-Tag: noindex\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Cache-Control: no-cache\n')

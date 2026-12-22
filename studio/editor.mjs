@@ -1,4 +1,5 @@
 import {zipSync,strToU8} from 'fflate'
+import {web,inspect,loadDraft,send} from './github.mjs'
 import {initial,layouts,fonts,palettes,sample,photos,alts} from './model.mjs'
 import {render,validate,esc,sizes,colors,slug} from './render.mjs'
 const {icons,assets}=window.pack
@@ -9,7 +10,8 @@ const cmd=(a,n,i,c='')=>btn(a,n,i,c,true)
 const opt=(k,v)=>k===v?'on':''
 const field=(key,label,value,kind='text')=>`<label>${label}${kind==='area'?'<textarea data-key="'+key+'">'+esc(value)+'</textarea>':Array.isArray(kind)?'<select data-key="'+key+'">'+kind.map(x=>'<option '+((x===value||(['b.tone','b.space','b.animation'].includes(key)&&tokens[x]===value))?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'<input data-key="'+key+'" value="'+esc(value)+'" type="'+kind+'">'}</label>`
 const ui=['Pagine','Sezioni','Stile']
-let site=initial(),id='home',index=0,mode='Pagine',focus='',preview=false,device=0,db,timer,changed=false,group=null,serial=0
+let site=window.pack.site,id='home',index=0,mode='Pagine',focus='',preview=false,device=0,db,timer,changed=false,group=null,serial=0
+let base=null
 let past=[],future=[]
 const page=()=>site.pages.find(p=>p.id===id)
 const block=()=>page().blocks[index]
@@ -31,7 +33,7 @@ function save(){
  topControls()
  try{
   const tx=db.transaction('projects','readwrite')
-  tx.objectStore('projects').put(site,'draft')
+  tx.objectStore('projects').put({project:site,base},'draft')
   tx.oncomplete=()=>{if(serial===rev){changed=false;$('status').innerHTML=icon('check')+' Salvato in locale'}}
   tx.onabort=failed
  }catch{failed()}
@@ -220,6 +222,7 @@ $('panel').ondragstart=e=>{dragging=e.target.closest('[data-pos]')?.dataset.pos}
 $('panel').ondragover=e=>e.preventDefault()
 $('panel').ondrop=e=>{e.preventDefault();const pos=e.target.closest('[data-pos]');if(pos&&dragging!=null)reorder(+dragging,+pos.dataset.pos);dragging=null}
 function handle(action){
+ if(action==='shared')return shared()
  const [a,v]=action.split(':')
  const p=page(),b=block()
  if(a==='side')return document.body.classList.toggle('show')
@@ -293,8 +296,65 @@ async function start(){
    req.onsuccess=()=>resolve(req.result);req.onerror=reject
   })
   const req=db.transaction('projects').objectStore('projects').get('draft')
-  site=await new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result||site);req.onerror=reject})
+  const cached=await new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=reject})
+  if(cached?.project){site=cached.project;base=cached.base}
+  else if(cached)site=cached
  }catch{note('Memoria locale non disponibile. Scarica il progetto.')}
  draw()
 }
+function shared(){
+ const dialog=$('dialog')
+ const link=(url,label)=>'<a class="button outline full" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+label+' ↗</a>'
+ dialog.innerHTML='<div class="end"><h2>Redazione ISSC</h2><button id="closeTeam" aria-label="Chiudi">'+icon('x')+'</button></div><div id="team">Lettura da GitHub…</div>'
+ const team=$('team')
+ $('closeTeam').onclick=()=>dialog.close()
+ dialog.onclose=()=>team.replaceChildren()
+ dialog.showModal()
+ const error=e=>{team.textContent=e.message+' La copia locale è intatta.'}
+ inspect().then(state=>{
+  if(!team.isConnected||!dialog.open)return
+  const current=base===state.sha
+  const review=n=>n?link(web+'/pull/'+n,'Richiesta #'+n):link(web+'/compare/main...bozza?expand=1','Apri richiesta di approvazione')
+  team.innerHTML='<p>Anteprima: '+state.status+' · '+esc(state.head.slice(0,7))+'</p>'+
+   (state.preview?link(state.preview,'Verifica questa versione'):'')+review(state.number)+
+   '<hr><p>'+(current?'Stai lavorando sulla bozza corrente.':base?'C’è una versione più recente. Salva una copia prima di caricarla.':'Carica la bozza condivisa prima di modificarla.')+'</p>'+
+   '<button class="outline full" id="loadTeam">Carica bozza condivisa</button>'+
+   '<button class="full" id="copyTeam">Scarica copia locale</button>'+
+   (current?'<hr><p>Solo Ict-ISSC. Il contenuto di bozza è pubblico. Invia solo materiali autorizzati.</p><details><summary>Invia direttamente da Studio</summary><label>Token GitHub della redazione<input type="password" id="pat" autocomplete="off"></label><button class="primary full" id="sendTeam">Invia in revisione</button></details><details><summary>Usa GitHub senza token</summary><p>Scarica studio.json. Su GitHub caricalo con lo stesso nome e conferma su bozza, poi apri la richiesta.</p><button id="jsonTeam" class="full">Scarica studio.json</button>'+link(web+'/upload/bozza/content','Carica su bozza')+'</details>':'')+
+   '<button class="full" id="refreshTeam">Aggiorna stato</button>'
+  $('refreshTeam').onclick=shared
+  $('copyTeam').onclick=()=>handle('backup')
+  $('loadTeam').onclick=()=>{
+   modal('Carica bozza','<p>La bozza GitHub sostituirà le modifiche locali. Hai già scaricato una copia?</p>','Carica',()=>{
+    team.innerHTML='Caricamento…'
+    dialog.replaceChildren(team)
+    loadDraft(state.head).then(project=>{
+     validate(project)
+     if(!dialog.open||!team.isConnected)return
+     past=[];future=[];base=state.sha;site=project;go('home');save();dialog.close();note('Bozza GitHub caricata')
+    }).catch(e=>{dialog.close();note(e.message)})
+    return false
+   })
+  }
+  if(!current)return
+  $('jsonTeam').onclick=()=>{
+   try{validate(site);download('studio.json',JSON.stringify(site,null,2)+'\n')}catch(e){note(e.message)}
+  }
+  $('sendTeam').onclick=async()=>{
+   try{
+    validate(site)
+    const token=$('pat').value.trim()
+    $('pat').value=''
+    team.textContent='Invio su bozza…'
+    $('closeTeam').disabled=true
+    dialog.oncancel=e=>e.preventDefault()
+    const result=await send(site,base,token)
+    base=result.sha;save()
+    team.innerHTML='<p>Bozza salvata su GitHub. '+(result.number?'Richiesta aggiornata.':'Apri ora la richiesta su GitHub.')+'</p>'+review(result.number)
+   }catch(e){error(e)}
+   finally{dialog.oncancel=null;$('closeTeam').disabled=false}
+  }
+ }).catch(error)
+}
+$('project').parentElement.insertAdjacentHTML('afterbegin',cmd('shared','Redazione GitHub','globe','primary full'))
 start()

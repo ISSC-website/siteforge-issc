@@ -1,0 +1,701 @@
+{
+  "version": 1,
+  "palette": "Laguna",
+  "heading": "Newsreader",
+  "body": "Inter",
+  "motion": "Dinamico",
+  "menu": "Classico",
+  "brand": "ISSC Italia",
+  "footer": "International Student Science Conference · Venice 2027",
+  "saved": [],
+  "pages": [
+    {
+      "id": "home",
+      "title": "Home",
+      "blocks": [
+        {
+          "kind": "hero",
+          "label": "20th edition   ·   September 2027",
+          "title": "ISSC Italia 2027",
+          "text": "International Student Science Conference",
+          "action": "Explore the programme",
+          "url": "programme",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "facts",
+          "label": "",
+          "title": "",
+          "text": "",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "20th",
+              "Edition"
+            ],
+            [
+              "September 2027",
+              "When"
+            ],
+            [
+              "Venice, Italy",
+              "Where"
+            ]
+          ]
+        },
+        {
+          "kind": "story",
+          "label": "The conference",
+          "title": "Student research, shared in person.",
+          "text": "Students from different schools meet to present their research, compare methods and discuss questions that cross disciplines and borders.",
+          "action": "About ISSC",
+          "url": "about",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "arch",
+          "label": "Host city",
+          "title": "Meet in Venice.",
+          "text": "Convitto Nazionale Marco Foscarini hosts the twentieth edition of the International Student Science Conference.",
+          "action": "Explore Venice",
+          "url": "venice-2027",
+          "photo": "san-marco",
+          "alt": "St Mark’s Square in Venice",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "cards",
+          "label": "",
+          "title": "Explore ISSC",
+          "text": "",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "Programme",
+              "Browse the proposed sessions.",
+              "programme"
+            ],
+            [
+              "Past editions",
+              "Request material from previous years.",
+              "past-editions"
+            ],
+            [
+              "Partners",
+              "Meet our host school.",
+              "sponsors"
+            ]
+          ]
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "venice-2027",
+      "title": "Venice 2027",
+      "blocks": [
+        {
+          "kind": "wide",
+          "label": "Italy · September 2027",
+          "title": "Venice 2027",
+          "text": "The twentieth International Student Science Conference.",
+          "action": "",
+          "url": "",
+          "photo": "san-marco",
+          "alt": "St Mark’s Square in Venice",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "reverse",
+          "label": "The host school",
+          "title": "Convitto Nazionale Marco Foscarini",
+          "text": "The conference brings international student research into the life of a Venetian school.",
+          "action": "Find the school",
+          "url": "https://www.openstreetmap.org/search?query=Liceo%20Foscarini%20Venezia",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "facts",
+          "label": "",
+          "title": "",
+          "text": "",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "20th",
+              "Edition"
+            ],
+            [
+              "September 2027",
+              "When"
+            ],
+            [
+              "Venice, Italy",
+              "Where"
+            ]
+          ]
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "programme",
+      "title": "Programme",
+      "blocks": [
+        {
+          "kind": "agenda",
+          "label": "Illustrative schedule · Not confirmed",
+          "title": "Programme",
+          "text": "The sessions below are examples. Dates, times and rooms will be confirmed by the organising team.",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "Day 1",
+              "Welcome and introductions",
+              "Opening"
+            ],
+            [
+              "Day 1",
+              "Student research talks",
+              "Presentations"
+            ],
+            [
+              "Day 2",
+              "Methods in practice",
+              "Workshop"
+            ],
+            [
+              "Day 2",
+              "Poster conversations",
+              "Discussion"
+            ],
+            [
+              "Day 3",
+              "Research roundtable",
+              "Discussion"
+            ],
+            [
+              "Day 3",
+              "Closing remarks",
+              "Closing"
+            ]
+          ],
+          "tone": "ink"
+        },
+        {
+          "kind": "cards",
+          "label": "",
+          "title": "Explore ISSC",
+          "text": "",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "Programme",
+              "Browse the proposed sessions.",
+              "programme"
+            ],
+            [
+              "Past editions",
+              "Request material from previous years.",
+              "past-editions"
+            ],
+            [
+              "Partners",
+              "Meet our host school.",
+              "sponsors"
+            ]
+          ]
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "past-editions",
+      "title": "Past editions",
+      "blocks": [
+        {
+          "kind": "split",
+          "label": "ISSC archive",
+          "title": "Past editions",
+          "text": "Looking for a paper, programme or photograph? Tell us the year and what you are looking for.",
+          "action": "Request archive material",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "center",
+          "label": "Research",
+          "title": "Student papers",
+          "text": "The digital archive is not yet available.",
+          "action": "Documents",
+          "url": "documents",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About us",
+      "blocks": [
+        {
+          "kind": "intro",
+          "label": "International Student Science Conference",
+          "title": "About ISSC",
+          "text": "A meeting place for students who investigate the world around them.",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "story",
+          "label": "The conference",
+          "title": "Student research, shared in person.",
+          "text": "Students from different schools meet to present their research, compare methods and discuss questions that cross disciplines and borders.",
+          "action": "Participation",
+          "url": "participate",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "arch",
+          "label": "Host city",
+          "title": "Meet in Venice.",
+          "text": "Convitto Nazionale Marco Foscarini hosts the twentieth edition of the International Student Science Conference.",
+          "action": "Explore Venice",
+          "url": "venice-2027",
+          "photo": "san-marco",
+          "alt": "St Mark’s Square in Venice",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "participate",
+      "title": "Participation",
+      "blocks": [
+        {
+          "kind": "rail",
+          "label": "Schools and delegations",
+          "title": "Take part",
+          "text": "Registration details will be published here once confirmed.",
+          "action": "Ask the team",
+          "url": "contact",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "timeline",
+          "label": "",
+          "title": "Preparing for Venice",
+          "text": "",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "01",
+              "Contact the team",
+              "Ask about participation for your school."
+            ],
+            [
+              "02",
+              "Plan your contribution",
+              "Discuss your question and methods with your teacher."
+            ],
+            [
+              "03",
+              "Prepare to present",
+              "Check the official guidelines before submitting."
+            ]
+          ]
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "speakers",
+      "title": "Speakers",
+      "blocks": [
+        {
+          "kind": "arch",
+          "label": "On stage",
+          "title": "Speakers",
+          "text": "The speaker list will be published once participation is confirmed.",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "rail",
+          "label": "ISSC Italia",
+          "title": "Present your work",
+          "text": "Discuss your research with students from other countries.",
+          "action": "Participation",
+          "url": "participate",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "title": "Documents",
+      "blocks": [
+        {
+          "kind": "files",
+          "label": "Resources",
+          "title": "Documents",
+          "text": "Submission forms and official guidelines are pending confirmation.",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "Presentation guidelines",
+              "Request information",
+              "mailto:ict.issc@liceofoscarini.it"
+            ],
+            [
+              "Previous research papers",
+              "Archive",
+              "past-editions"
+            ]
+          ]
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "title": "Gallery",
+      "blocks": [
+        {
+          "kind": "gallery",
+          "label": "Venice, Italy",
+          "title": "Gallery",
+          "text": "A first look at the host city.",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "sponsors",
+      "title": "Partners",
+      "blocks": [
+        {
+          "kind": "center",
+          "label": "Acknowledgements",
+          "title": "Partners & thanks",
+          "text": "Thank you to the students, teachers and partners who make this conference possible.",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "sage"
+        },
+        {
+          "kind": "arch",
+          "label": "Host city",
+          "title": "Meet in Venice.",
+          "text": "Convitto Nazionale Marco Foscarini hosts the twentieth edition of the International Student Science Conference.",
+          "action": "Explore Venice",
+          "url": "venice-2027",
+          "photo": "san-marco",
+          "alt": "St Mark’s Square in Venice",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "banner",
+          "label": "Partnerships",
+          "title": "Support ISSC",
+          "text": "Contact the team to discuss a partnership.",
+          "action": "Contact us",
+          "url": "contact",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "blocks": [
+        {
+          "kind": "faq",
+          "label": "Visitor information",
+          "title": "FAQ",
+          "text": "Answers for students and schools.",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "When is the conference?",
+              "The Venice edition is planned for September 2027. Exact dates are not yet confirmed."
+            ],
+            [
+              "How can our school take part?",
+              "Contact the organising team with the name of your school and the country you are writing from."
+            ],
+            [
+              "Where can I find presentation guidelines?",
+              "Final guidelines are not yet available. Please contact the team before submitting any work."
+            ]
+          ]
+        },
+        {
+          "kind": "banner",
+          "label": "ISSC Italia",
+          "title": "Get in touch.",
+          "text": "Questions about the Venice edition? Write to the organising team.",
+          "action": "Email the team",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "tone": "ink"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "blocks": [
+        {
+          "kind": "reverse",
+          "label": "ISSC Italia · Venice",
+          "title": "Contact us",
+          "text": "Reach the website team at Convitto Nazionale Marco Foscarini. For questions about the archive, please include the relevant edition.",
+          "action": "ict.issc@liceofoscarini.it",
+          "url": "mailto:ict.issc@liceofoscarini.it",
+          "photo": "san-marco",
+          "alt": "St Mark’s Square in Venice",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {}
+        },
+        {
+          "kind": "faq",
+          "label": "",
+          "title": "Frequently asked questions",
+          "text": "",
+          "action": "",
+          "url": "",
+          "photo": "rialto",
+          "alt": "Rialto Bridge over the Grand Canal",
+          "second": "san-marco",
+          "alt2": "St Mark’s Square in Venice",
+          "styles": {},
+          "items": [
+            [
+              "When is the conference?",
+              "The Venice edition is planned for September 2027. Exact dates are not yet confirmed."
+            ],
+            [
+              "How can our school take part?",
+              "Contact the organising team with the name of your school and the country you are writing from."
+            ],
+            [
+              "Where can I find presentation guidelines?",
+              "Final guidelines are not yet available. Please contact the team before submitting any work."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
