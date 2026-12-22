@@ -22,7 +22,7 @@ export async function inspect(){
  ])
  const check=checks.check_runs.find(c=>c.app?.slug==='cloudflare-workers-and-pages'&&c.name==='Cloudflare Pages: issc'&&c.head_sha===head)
  const status=check?.conclusion==='success'?'Pronta':check?.conclusion?'Non riuscita':'In preparazione'
- const preview=status==='Pronta'?check.output.summary?.match(/https:\/\/[a-f0-9]+\.issc\.pages\.dev(?=["/])/)?.[0]:null
+ const preview=status==='Pronta'?check.output.summary?.match(/https:\/\/[a-f0-9]+\.issc\.pages\.dev(?=['"/])/)?.[0]:null
  const pr=pulls.find(p=>p.head.sha===head&&p.head.repo?.full_name===repo)
  return {head,sha:file.sha,preview,status,number:pr?.number}
 }
