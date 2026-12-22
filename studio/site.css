@@ -13,3 +13,30 @@ figure{overflow:hidden;position:relative;min-height:320px}img{width:100%;height:
 header .brand{white-space:normal;min-width:0}
 .agenda.ink .days button[aria-pressed=true]{background:var(--leaf);color:#132a20}.agenda h1,.faq h1{font-size:64px}.agenda .inside{grid-template-columns:45% 1fr}.faq .inside{min-height:460px}.gallery .inside{padding-top:46px}.gallery .pair{margin-top:42px}.center.sage+section.arch{background:#fcfcf8}
 @media(max-width:970px){.agenda h1,.faq h1{font-size:46px}}
+details.drop{position:relative;width:fit-content;max-width:100%;text-align:left;padding:0;border:none}
+.drop>summary{display:flex;align-items:center;gap:10px}
+.drop>summary::-webkit-details-marker{display:none}
+.drop>summary i{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
+.drop[open]>summary i{transform:rotate(225deg);margin-top:4px}
+header .drop>summary{border:0;border-radius:0;padding:9px 0;max-width:155px}
+header .drop>summary i{flex:none}
+.fly{position:absolute;top:calc(100% + 10px);width:min(270px,calc(100vw - 24px));max-height:42svh;overflow:auto;background:#fcfcf8;color:var(--ink);border:1px solid #16372f21;border-radius:8px;box-shadow:0 16px 42px #08271a29;padding:7px;z-index:6}
+.fly.above{top:auto;bottom:calc(100% + 10px)}
+.drop .fly a{display:block;color:inherit;font:14px/1.35 var(--body);padding:12px;border-radius:5px;text-shadow:none;text-decoration:none;max-width:none;white-space:normal;overflow-wrap:anywhere;border:none}
+.fly a:hover,.fly a:focus-visible,.fly a[aria-current]{background:var(--sage)}
+.fly a strong{font-weight:550}
+.fly span{display:none}
+.described .fly{width:min(320px,calc(100vw - 24px))}
+.described .fly span{display:block;margin-top:5px;font-size:12px}
+.tiles .fly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(380px,calc(100vw - 24px))}
+.tiles .fly a{background:var(--sage)}
+.tiles .fly a:is(:hover,:focus-visible,[aria-current]){background:var(--ink);color:white}
+.menu .drop{width:100%;border-bottom:1px solid #ddd}
+.menu .drop summary{max-width:none;justify-content:space-between}
+.menu .drop .fly{position:static;width:100%;max-height:none;box-shadow:none;padding:4px;border:0}
+.menu .drop .fly a{padding:10px}
+.menu .drop .fly span{display:none}
+.menu .described .fly span{display:block}
+section:has(.drop[open]){z-index:4}
+.story .drop{grid-area:3/2;margin:0}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion=Nessuno]) .drop[open]>.fly{animation:unfold .18s ease-out}@keyframes unfold{from{opacity:0;transform:translateY(-5px)}}}
