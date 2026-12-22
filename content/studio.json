@@ -1,5 +1,12 @@
 {
   "version": 1,
+  "dropdowns": [
+    {"id":"years","label":"Past years","position":3,"style":"Descrizioni","rows":[
+      {"label":"Past editions","url":"past-editions","note":"Explore the conference archive"},
+      {"label":"Documents","url":"documents","note":"Papers and resources"},
+      {"label":"Gallery","url":"gallery","note":"Photographs from Venice"}
+    ]}
+  ],
   "palette": "Laguna",
   "heading": "Newsreader",
   "body": "Inter",

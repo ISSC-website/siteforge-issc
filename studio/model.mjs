@@ -20,8 +20,15 @@ const agenda=()=>rows('agenda','Programme',[['Day 1','Welcome and introductions'
 const explore=()=>rows('cards','Explore ISSC',[['Programme','Browse the proposed sessions.','programme'],['Past editions','Request material from previous years.','past-editions'],['Partners','Meet our host school.','sponsors']])
 const faq=()=>rows('faq','Frequently asked questions',[['When is the conference?','The Venice edition is planned for September 2027. Exact dates are not yet confirmed.'],['How can our school take part?','Contact the organising team with the name of your school and the country you are writing from.'],['Where can I find presentation guidelines?','Final guidelines are not yet available. Please contact the team before submitting any work.']])
 const page=(id,title,...blocks)=>({id,title,blocks})
+export function archiveMenus(){
+ return [{id:'years',label:'Past years',position:3,style:'Descrizioni',rows:[
+  {label:'Past editions',url:'past-editions',note:'Explore the conference archive'},
+  {label:'Documents',url:'documents',note:'Papers and resources'},
+  {label:'Gallery',url:'gallery',note:'Photographs from Venice'}
+ ]}]
+}
 export function initial(){
- return {version:1,palette:'Laguna',heading:'Newsreader',body:'Inter',motion:'Dinamico',menu:'Classico',brand:'ISSC Italia',footer:'International Student Science Conference · Venice 2027',saved:[],pages:[
+ return {version:1,dropdowns:archiveMenus(),palette:'Laguna',heading:'Newsreader',body:'Inter',motion:'Dinamico',menu:'Classico',brand:'ISSC Italia',footer:'International Student Science Conference · Venice 2027',saved:[],pages:[
  page('home','Home',section('hero','20th edition   ·   September 2027','ISSC Italia 2027','International Student Science Conference','Explore the programme','programme'),facts(),intro(),venue(),explore(),contact()),
  page('venice-2027','Venice 2027',section('wide','Italy · September 2027','Venice 2027','The twentieth International Student Science Conference.','','',city),section('reverse','The host school','Convitto Nazionale Marco Foscarini','The conference brings international student research into the life of a Venetian school.','Find the school','https://www.openstreetmap.org/search?query=Liceo%20Foscarini%20Venezia'),facts(),contact()),
  page('programme','Programme',{...agenda(),tone:'ink',text:'The sessions below are examples. Dates, times and rooms will be confirmed by the organising team.'},explore(),contact()),

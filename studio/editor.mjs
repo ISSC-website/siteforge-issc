@@ -1,6 +1,6 @@
 import {zipSync,strToU8} from 'fflate'
 import {web,inspect,loadDraft,send} from './github.mjs'
-import {initial,layouts,fonts,palettes,sample,photos,alts} from './model.mjs'
+import {initial,archiveMenus,layouts,fonts,palettes,sample,photos,alts} from './model.mjs'
 import {render,validate,esc,sizes,colors,slug} from './render.mjs'
 const {icons,assets}=window.pack
 const $=id=>document.getElementById(id)
@@ -9,7 +9,32 @@ const btn=(action,name,i='',cls='',visible=false)=>`<button data-do="${esc(actio
 const cmd=(a,n,i,c='')=>btn(a,n,i,c,true)
 const opt=(k,v)=>k===v?'on':''
 const field=(key,label,value,kind='text')=>`<label>${label}${kind==='area'?'<textarea data-key="'+key+'">'+esc(value)+'</textarea>':Array.isArray(kind)?'<select data-key="'+key+'">'+kind.map(x=>'<option '+((x===value||(['b.tone','b.space','b.animation'].includes(key)&&tokens[x]===value))?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'<input data-key="'+key+'" value="'+esc(value)+'" type="'+kind+'">'}</label>`
-const ui=['Pagine','Sezioni','Stile']
+const ui=['Pagine','Sezioni','Menu','Stile']
+let menuIndex=0
+const groups=()=>site.dropdowns||[]
+function menuEditor(){
+ const all=groups()
+ menuIndex=Math.min(menuIndex,Math.max(0,all.length-1))
+ const g=all[menuIndex]
+ const top='<div class="end"><h2>Menu a tendina</h2>'+btn('newMenu','Nuovo menu','plus','outline')+'</div>'+
+  field('s.menu','Barra del sito',site.menu,['Classico','Fisso','Compatto'])
+ if(!g)return top+cmd('newMenu','Nuovo menu','plus','primary full')
+ const positions=['Solo nelle sezioni','Primo','Secondo','Terzo','Quarto','Altri link']
+ return top+all.map((group,i)=>cmd('editMenu:'+i,group.label,'list','item '+opt(menuIndex,i))).join('')+
+  '<hr>'+field('g.label','Nome del pulsante',g.label)+
+  '<label>Posizione nella barra<select data-key="g.position">'+positions.map((name,i)=>'<option value="'+i+'" '+(i===g.position?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'+
+  field('g.style','Aspetto',g.style,['Elenco','Descrizioni','Griglia'])+
+  '<div class="end"><h3>Collegamenti</h3>'+btn('addLink','Aggiungi voce','plus','outline')+'</div>'+
+  g.rows.map((r,i)=>{
+   const external=!site.pages.some(p=>p.id===r.url)
+   return '<details data-row="'+i+'"><summary>'+esc(r.label||'Nuova voce')+'</summary>'+
+    '<label>Destinazione<select data-key="m.'+i+'.target">'+site.pages.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===r.url?'selected':'')+'>'+esc(p.title)+'</option>').join('')+
+    '<option value="" '+(external?'selected':'')+'>Link esterno</option></select></label>'+
+    (external?field('m.'+i+'.url','Indirizzo HTTPS o mailto:',r.url):'')+
+    field('m.'+i+'.label','Etichetta',r.label)+(g.style==='Descrizioni'?field('m.'+i+'.note','Descrizione',r.note):'')+
+    '<div class="row">'+(i?btn('linkUp:'+i,'Sposta su','arrow-up'):'')+(i<g.rows.length-1?btn('linkDown:'+i,'Sposta giù','arrow-down'):'')+(g.rows.length>1?btn('removeLink:'+i,'Rimuovi voce','trash-2','danger'):'')+'</div></details>'
+  }).join('')+cmd('addLink','Aggiungi voce','plus','outline full')+cmd('deleteMenu','Elimina menu','trash-2','danger full')
+}
 let site=window.pack.site,id='home',index=0,mode='Pagine',focus='',preview=false,device=0,db,timer,changed=false,group=null,serial=0
 let base=null
 let past=[],future=[]
@@ -42,6 +67,7 @@ function save(){
 window.onbeforeunload=e=>{if(changed){e.preventDefault();e.returnValue=''}}
 function resize(){
  const box=$('frame')
+ if(!box)return
  box.style.maxWidth=device?device+'px':'none'
  const width=device||box.clientWidth
  const scale=Math.min(1,box.clientWidth/width)
@@ -80,7 +106,7 @@ function canvas(scroll=false){
    if(a){
     const target=a.getAttribute('href')
     const p=site.pages.find(p=>(p.id==='home'?'index':p.id)+'.html'===target)
-    if(p&&(preview||!section)){e.preventDefault();go(p.id);return}
+    if(p&&(preview||!section||a.closest('.fly'))){e.preventDefault();go(p.id);return}
     if(!preview)e.preventDefault()
     else a.target='_blank'
    }
@@ -106,13 +132,15 @@ function title(name,back){return '<div class="end"><h2>'+esc(name)+'</h2>'+btn(b
 function panel(){
  group=null
  topControls();mark()
- $('tabs').innerHTML=ui.map((n,i)=>cmd(n,n,['files','blocks','palette'][i],opt(mode,n))).join('')
+ $('tabs').innerHTML=ui.map((n,i)=>cmd(n,n,['files','blocks','list','palette'][i],opt(mode,n))).join('')
  const p=page(),b=block()
  let html=''
  if(mode==='Pagine'){
   html='<div class="end"><h2>Pagine <small>'+site.pages.length+'</small></h2>'+btn('new','Nuova pagina','plus','outline')+'</div><div class="pageList">'+site.pages.map((item,i)=>`<div class="end" draggable="${!!i}" data-pos="${i}">${cmd('go:'+item.id,item.title,item.hidden?'eye-off':i?'file':'house','item '+opt(id,item.id))}${btn('settings:'+item.id,'Impostazioni '+item.title,'ellipsis')}</div>`).join('')+'</div>'
  }else if(mode==='Sezioni'){
   html='<div class="end"><h2>Sezioni</h2>'+btn('add','Aggiungi','plus','outline')+'</div>'+p.blocks.map((s,i)=>'<div draggable="true" data-pos="'+i+'">'+cmd('block:'+i,layouts[s.kind],'grip-vertical','item '+opt(i,index))+'</div>').join('')
+ }else if(mode==='Menu'){
+  html=menuEditor()
  }else if(mode==='Stile'){
   html='<h2>Stile del sito</h2><h3>Palette</h3>'+Object.entries(palettes).map(([name,cols])=>'<button class="swatch '+opt(name,site.palette)+'" data-do="palette:'+name+'"><span>'+name+'</span>'+cols.map(c=>'<i style="background:'+c+'"></i>').join('')+'</button>').join('')+field('s.heading','Titoli',site.heading,Object.keys(fonts))+field('s.body','Testi',site.body,Object.keys(fonts))+field('s.motion','Movimento',site.motion,['Nessuno','Calmo','Dinamico'])+field('s.menu','Navigazione',site.menu,['Classico','Fisso','Compatto'])+field('s.brand','Nome del sito',site.brand)+field('s.footer','Piè di pagina',site.footer,'area')
  }else if(mode==='Pagina'){
@@ -136,7 +164,10 @@ function panel(){
   if(b.kind==='video')html+=field('b.video','Video MP4 o WebM (https)',b.video)
   if(b.items)html+=b.items.map((row,i)=>'<details><summary>'+esc(row[0])+'</summary>'+row.map((v,j)=>field('r.'+i+'.'+j,( {agenda:['Giorno','Sessione','Tipo'],timeline:['Data','Titolo','Testo'],chart:['Nome','Percentuale']}[b.kind]||['Titolo','Testo','Link'])[j],v)).join('')+btn('removeRow:'+i,'Elimina voce','trash-2')+'</details>').join('')+cmd('row','Aggiungi voce','plus','full')
   html+=field('b.tone','Sfondo',b.tone||'Auto',['Auto','Carta','Salvia','Scuro'])+field('b.space','Spaziatura',b.space||'Normale',['Normale','Compatta','Ampia'])+field('b.animation','Ingresso',b.animation||'Salita',['Salita','Dissolvenza','Sequenza','Nessuno'])
-  if(b.kind!=='image')html+='<details><summary>Testi e pulsante</summary>'+['label','title','text','action','url'].map((k,i)=>field('b.'+k,['Etichetta','Titolo','Testo','Pulsante','Pagina o link HTTPS'][i],b[k],k==='text'?'area':'text')).join('')+'<small>'+site.pages.map(p=>esc(p.id)).join(', ')+'</small></details>'
+  if(b.kind!=='image'){
+   html+='<label>Pulsante<select data-key="b.dropdown"><option value="">Collegamento singolo</option>'+groups().map(g=>'<option value="'+esc(g.id)+'" '+(b.dropdown===g.id?'selected':'')+'>Menu: '+esc(g.label)+'</option>').join('')+'</select></label>'+cmd('Menu','Gestisci menu','list','outline full')
+   html+='<details><summary>Testi e pulsante</summary>'+['label','title','text','action','url'].slice(0,b.dropdown?3:5).map((k,i)=>field('b.'+k,['Etichetta','Titolo','Testo','Pulsante','Pagina o link HTTPS'][i],b[k],k==='text'?'area':'text')).join('')+'</details>'
+  }
  }else{
   html=title('Progetto locale','Pagine')+'<p class="muted">Le modifiche restano in questo browser. Scarica una copia per passare il progetto a un’altra persona.</p><hr>'+cmd('backup','Scarica progetto','download','full')+cmd('import','Apri progetto','folder-open','full')+cmd('export','Esporta sito ZIP','package','primary full')+'<hr>'+cmd('reset','Riparti dall’originale','rotate-ccw','danger full')
  }
@@ -150,6 +181,24 @@ $('panel').oninput=e=>{
  record(el.dataset.key)
  const b=block()
  let value=el.value
+ if(type==='g'||type==='m'){
+  const g=groups()[menuIndex]
+  if(type==='g')g[key]=key==='position'?Number(value):value
+  else if(j==='target'){
+   const row=g.rows[key]
+   row.url=value
+   row.label=site.pages.find(p=>p.id===value)?.title||'Link'
+  }else{
+   g.rows[key][j]=value
+   if(j==='label')el.closest('details').querySelector('summary').textContent=value
+  }
+  if(key==='label')$('panel').querySelector('.item.on span').textContent=value
+  if(key==='style'||j==='target'){
+   panel()
+   if(type==='m')$('panel').querySelector('[data-row="'+key+'"]').open=true
+  }
+  canvas();save();return
+ }
  if(key==='kind')value=Object.keys(layouts).find(k=>layouts[k]===value)
  if(key==='fit')value=value==='Intera'?'contain':'cover'
  if(key==='zoom')value=+value/100
@@ -158,7 +207,7 @@ $('panel').oninput=e=>{
  else if(type==='r')b.items[key][j]=value
  else ({s:site,b,p:page()})[type][key]=value
  canvas();save()
- if(key==='kind')panel()
+ if(key==='kind'||key==='dropdown')panel()
 }
 function download(name,data){
  const a=document.createElement('a')
@@ -225,6 +274,38 @@ function handle(action){
  if(action==='shared')return shared()
  const [a,v]=action.split(':')
  const p=page(),b=block()
+ if(a==='editMenu'){menuIndex=+v;panel();return}
+ if(a==='newMenu'){
+  record()
+  const all=site.dropdowns??=[]
+  menuIndex=all.length
+  all.push({id:'group-'+Date.now(),label:'Menu '+(menuIndex+1),style:'Elenco',position:1,rows:[{label:'Home',url:'home'}]})
+  draw();save();$('panel').querySelector('[data-key="g.label"]').select();return
+ }
+ if(a==='deleteMenu'){
+  const g=groups()[menuIndex]
+  return modal('Elimina menu','<p>I pulsanti che lo usano torneranno al collegamento precedente. Le pagine non saranno eliminate.</p>','Elimina',()=>{
+   record()
+   for(const s of [...site.pages.flatMap(p=>p.blocks),...site.saved])if(s.dropdown===g.id)delete s.dropdown
+   groups().splice(menuIndex,1);draw();save()
+  })
+ }
+ if(['addLink','linkUp','linkDown','removeLink'].includes(a)){
+  const rows=groups()[menuIndex].rows
+  record()
+  let pos=+v
+  if(a==='addLink'){
+   const next=site.pages.find(p=>p.id!=='home'&&!rows.some(r=>r.url===p.id))||site.pages[0]
+   pos=rows.push({url:next.id,label:next.title})-1
+  }else if(a==='removeLink')rows.splice(pos,1)
+  else{const [r]=rows.splice(pos,1);pos+=a==='linkUp'?-1:1;rows.splice(pos,0,r)}
+  draw();save()
+  if(a!=='removeLink'){
+   const detail=$('panel').querySelector('[data-row="'+pos+'"]')
+   detail.open=true;detail.scrollIntoView({block:'nearest'})
+  }
+  return
+ }
  if(a==='side')return document.body.classList.toggle('show')
  if(a==='undo')return history(past,future)
  if(a==='redo')return history(future,past)
@@ -247,6 +328,7 @@ function handle(action){
  if(a==='delete'&&p.blocks.length===1)return note('Mantieni almeno una sezione.')
  if(a==='removeRow'&&b.items.length===1)return note('Mantieni almeno una voce.')
  if(['delete','deletePage','reset'].includes(a)){
+  if(a==='deletePage'&&groups().some(g=>g.rows.some(r=>r.url===id)))return note('Rimuovi prima il collegamento dal menu a tendina.')
   if(a==='deletePage'&&site.pages.some(q=>q!==p&&q.blocks.some(s=>s.url===id||s.items?.some(row=>row[2]===id))))return note('Prima rimuovi i link a questa pagina.')
   return modal(a==='reset'?'Ripristina progetto':'Elimina '+(a==='delete'?layouts[b.kind]:p.title),'<p>Puoi annullare questa operazione con la freccia in alto.</p>','Conferma',()=>{
    record()
@@ -286,6 +368,11 @@ document.addEventListener('keydown',e=>{
 $('logo').innerHTML=icon('layers')+'SiteForge'
 $('side').innerHTML=icon('panel-left')
 $('undo').innerHTML=icon('undo-2');$('redo').innerHTML=icon('redo-2')
+function upgradeMenus(project){
+ if(project.dropdowns!==undefined)return
+ const preset=archiveMenus()
+ project.dropdowns=preset[0].rows.every(r=>project.pages.some(p=>p.id===r.url&&!p.hidden))?preset:[]
+}
 $('export').innerHTML=icon('download')+'<span>Esporta</span>'
 $('project').innerHTML=icon('folder')+' Progetto locale '+icon('chevron-up')
 async function start(){
@@ -300,6 +387,7 @@ async function start(){
   if(cached?.project){site=cached.project;base=cached.base}
   else if(cached)site=cached
  }catch{note('Memoria locale non disponibile. Scarica il progetto.')}
+ upgradeMenus(site)
  draw()
 }
 function shared(){
