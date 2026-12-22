@@ -3,7 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "build:editor": "node scripts/build-editor.mjs"
+    "studio": "node scripts/studio.mjs",
+    "build": "node scripts/studio.mjs --public",
+    "build:editor": "node scripts/studio.mjs --editor"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "lucide-static": "1.95.0"
   }
 }
